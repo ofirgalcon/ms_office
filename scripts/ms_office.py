@@ -5,8 +5,6 @@
 # Other parts of the script from Paul Bowden's scripts found on his Github
 
 # Version: 12
-VERSION = '12'
-
 import calendar
 import subprocess
 import os

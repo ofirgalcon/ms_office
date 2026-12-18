@@ -15,16 +15,7 @@ class Ms_office_controller extends Module_controller
         $this->module_path = dirname(__FILE__);
     }
 
-    private function require_auth()
-    {
-        if (! $this->authorized()) {
-            jsonView([]);
-            return false;
-        }
-        return true;
-    }
-
-    /**
+/**
      * Machine-group / archive / active-days SQL fragment.
      * Always returns a clause starting with WHERE so callers can append AND …
      */
@@ -58,10 +49,7 @@ class Ms_office_controller extends Module_controller
     **/
     public function get_how_to_check()
     {
-        if (! $this->require_auth()) {
-            return;
-        }
-        $sql = "SELECT COUNT(1) as total,
+$sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `howtocheck` = 'Manual' THEN 1 END) AS 'Manual',
                         COUNT(CASE WHEN `howtocheck` = 'AutomaticCheck' THEN 1 END) AS 'AutomaticCheck',
                         COUNT(CASE WHEN `howtocheck` = 'AutomaticDownload' THEN 1 END) AS 'AutomaticDownload'
@@ -85,10 +73,7 @@ class Ms_office_controller extends Module_controller
     **/
     public function get_channel()
     {
-        if (! $this->require_auth()) {
-            return;
-        }
-        $sql = "SELECT COUNT(1) as total,
+$sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `channelname` = 'InsiderFast' OR `channelname` = 'Beta' THEN 1 END) AS 'Beta',
                         COUNT(CASE WHEN `channelname` = 'External' OR `channelname` = 'Preview' THEN 1 END) AS 'Preview',
                         COUNT(CASE WHEN `channelname` = 'Production' OR `channelname` = 'Current' THEN 1 END) AS 'Current'
@@ -113,10 +98,7 @@ class Ms_office_controller extends Module_controller
     **/
     public function get_license_type()
     {
-        if (! $this->require_auth()) {
-            return;
-        }
-        // Retail labels include "Home" (Home/Student/Business, Consumer, Perpetual, 2011).
+// Retail labels include "Home" (Home/Student/Business, Consumer, Perpetual, 2011).
         // Also accept legacy strings from older client scripts.
         $sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `o365_detected` = 1 THEN 1 END) AS 'o365',
@@ -147,10 +129,7 @@ class Ms_office_controller extends Module_controller
     **/
     public function get_msupdate_check_enabled()
     {
-        if (! $this->require_auth()) {
-            return;
-        }
-        $sql = "SELECT COUNT(CASE WHEN `msupdate_check_enabled` = 1 THEN 1 END) AS 'enabled',
+$sql = "SELECT COUNT(CASE WHEN `msupdate_check_enabled` = 1 THEN 1 END) AS 'enabled',
                         COUNT(CASE WHEN `msupdate_check_enabled` = 0 THEN 1 END) AS 'disabled'
                         from ms_office
                         LEFT JOIN reportdata USING (serial_number)
@@ -173,10 +152,7 @@ class Ms_office_controller extends Module_controller
     **/
     public function get_license_mismatch()
     {
-        if (! $this->require_auth()) {
-            return;
-        }
-        // suite_office_generation only (derived in process(); matches listing filters).
+// suite_office_generation only (derived in process(); matches listing filters).
         // 'Office YYYY %' excludes stacked 'Office YYYY/YYYY … (Stacked)'.
         $sql = "SELECT COUNT(CASE WHEN `vl_license_type` LIKE 'Office 2024 %' AND suite_office_generation IS NOT NULL AND suite_office_generation != 0 AND suite_office_generation != 2024 THEN 1 END) AS 'v2024',
                         COUNT(CASE WHEN `vl_license_type` LIKE 'Office 2021 %' AND suite_office_generation IS NOT NULL AND suite_office_generation != 0 AND suite_office_generation != 2021 THEN 1 END) AS 'v2021',
@@ -204,10 +180,7 @@ class Ms_office_controller extends Module_controller
      **/
     public function get_mas($app)
     {
-        if (! $this->require_auth()) {
-            return;
-        }
-        // Sanitize input - fix regex pattern
+// Sanitize input - fix regex pattern
         $app = preg_replace("/[^a-z0-9_]+/", '', $app);
         
         // Whitelist allowed MS Office applications to prevent injection
@@ -245,10 +218,7 @@ class Ms_office_controller extends Module_controller
      **/
     public function get_generation($app)
     {
-        if (! $this->require_auth()) {
-            return;
-        }
-        // Sanitize input - fix regex pattern
+// Sanitize input - fix regex pattern
         $app = preg_replace("/[^a-z0-9_]+/", '', $app);
         
         // Whitelist allowed MS Office applications to prevent injection (generation widgets only work for these apps)
@@ -288,10 +258,7 @@ class Ms_office_controller extends Module_controller
     **/
     public function get_tab_data($serial_number = '')
     {
-        if (! $this->require_auth()) {
-            return;
-        }
-        // Sanitize input - fix regex pattern and validate
+// Sanitize input - fix regex pattern and validate
         $serial_number = preg_replace("/[^A-Za-z0-9_\-]+/", '', $serial_number);
         
         if (empty($serial_number) || ! authorized_for_serial($serial_number)) {
