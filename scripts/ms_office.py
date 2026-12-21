@@ -934,7 +934,6 @@ def main():
     if not is_office_installed():
         cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
         try:
-            os.makedirs(cachedir, exist_ok=True)
         except:
             pass
         output_plist = os.path.join(cachedir, 'ms_office.plist')
@@ -970,7 +969,6 @@ def main():
     # Write office results to cache
     cachedir = '%s/cache' % os.path.dirname(os.path.realpath(__file__))
     try:
-        os.makedirs(cachedir, exist_ok=True)
     except Exception:
         pass
     output_plist = os.path.join(cachedir, 'ms_office.plist')
